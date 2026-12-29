@@ -326,7 +326,7 @@ function manQuet(vuaXong) {
         var q = jsQR(but.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
         if (q && q.data && (q.data !== cu || Date.now() - cuLuc > 4000)) {
           cu = q.data; cuLuc = Date.now(); var m = docMa(q.data);
-          if (m) nhanMa(m); else $('loi').textContent = 'Đây không phải mã chấm công.';
+          if (m) nhanMa(m); else $('loi').textContent = q.data.indexOf(location.origin + location.pathname) === 0 ? 'Trang này đang mở rồi. Quét mã số 2 để chấm công.' : 'Đây không phải mã chấm công.';
         }
       }
       nhipCam = setTimeout(soi, 150);
