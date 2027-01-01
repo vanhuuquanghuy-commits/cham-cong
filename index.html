@@ -21,13 +21,24 @@
   .RA { background:var(--ra); border-color:var(--ra); color:#fff; }
   .canh { background:var(--canh); color:#4a3500; padding:12px; border-radius:16px; margin:12px 0; }
   .loi { color:#b3261e; font-weight:600; min-height:1.4em; margin:12px 0 0; }
-  .xong { text-align:center; color:#fff; background:var(--vao); border-radius:24px; padding:30px 16px; }
-  .xong.RA { background:var(--ra); } .xong strong { display:block; font-size:64px; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .xong { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:66vh; min-height:66svh; margin:0 -16px; padding:24px 16px; text-align:center; color:#fff; background:var(--vao); border-radius:28px; font-size:20px; }
+  .xong.RA { background:var(--ra); } .xong .dau { width:88px; height:88px; border-radius:50%; background:#fff; color:var(--vao); font-size:60px; line-height:88px; font-weight:800; } .xong.RA .dau { color:var(--ra); }
+  .xong h1 { margin:14px 0 0; font-size:clamp(44px,14.5vw,68px); line-height:1.08; font-weight:800; } .xong strong { display:block; font-size:60px; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .xong .nhac,.tt .viec { display:block; margin-top:16px; padding:10px 16px; border-radius:16px; background:#fff; color:var(--chu); font-weight:700; font-size:19px; }
+  .tt { background:var(--the); border:1px solid var(--vien); border-radius:24px; padding:16px; text-align:center; font-size:18px; } .tt b,.tt span { display:block; } .tt b { font-size:21px; }
+  .tt.trong,.tt.ngoai,.tt.hoi { border:0; margin:0 -8px; padding:20px 14px; color:#fff; } .tt.trong { background:var(--vao); } .tt.ngoai { background:#454a52; } .tt.hoi { background:var(--ra); }
+  .tt.trong b,.tt.ngoai b,.tt.hoi b { font-size:clamp(40px,13.5vw,62px); line-height:1.08; font-weight:800; margin:4px 0 8px; } .tt.hoi b { font-size:clamp(34px,11vw,52px); }
+  .chua { text-align:center; font-weight:700; color:#b3261e; margin:16px 0 0; font-size:19px; } .chua + .to,.chua + button { margin-top:8px; } .to small { display:block; font-size:18px; font-weight:600; }
   .dong { background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:10px 12px; margin-top:8px; overflow-wrap:anywhere; }
   .dong small { display:block; color:var(--mo); font-size:15px; }
   .doi { display:flex; gap:10px; } .doi button { margin-top:10px; }
   .mo { color:var(--mo); }
   .qr { background:#fff; padding:8px; border-radius:24px; } .qr svg { display:block; width:min(100%,62vh); margin:auto; }
+  .haima { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:24px 9vw; width:96vw; margin-left:calc(50% - 48vw); }
+  .haima h3 { margin:0 0 10px; font-size:24px; } .haima p { margin:10px 0 0; font-size:18px; }
+  .haima .to2 { width:min(92vw,56vh); } .haima .nho { width:min(60vw,30vh,300px); }
+  @media (orientation:portrait) { .haima { gap:14px; } .haima .to2 { order:-1; width:min(88vw,42vh); } .haima .nho { width:min(90vw,440px); } .haima .nho .qr { width:18vh; margin:auto; } .haima h3 { font-size:20px; margin-bottom:6px; } .haima p { font-size:15px; } }
+  .haima + strong { font-size:32px; } .haima ~ p { margin:4px 0; font-size:18px; }
   .man { text-align:center; font-size:22px; } .man strong { font-size:44px; font-variant-numeric:tabular-nums; }
   .so { display:flex; gap:10px; margin:14px 0; } .so div { flex:1; background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:12px; color:var(--mo); font-size:15px; }
   .so b { display:block; color:var(--vao); font-size:24px; font-variant-numeric:tabular-nums; }
@@ -39,10 +50,8 @@
   .luat { background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:12px 14px; margin:12px 0; } .luat p { margin:8px 0 0; } .luat .mo { font-size:15px; }
   .anh { display:block; width:100%; max-width:300px; margin:10px auto 0; border-radius:16px; }
   h2:first-child { margin-top:0; } [hidden] { display:none !important; }
-  .tt { background:var(--the); border:1px solid var(--vien); border-radius:20px; padding:14px 16px; text-align:center; } .tt b,.tt span { display:block; } .tt b { font-size:20px; }
-  .tt.trong { background:var(--vao); border-color:var(--vao); color:#fff; } .tt.ngoai { background:#e9dfc6; } .tt.trong b,.tt.ngoai b { font-size:30px; line-height:1.25; } .tt .viec { margin-top:6px; font-weight:600; }
-  .cam { position:relative; margin-top:14px; border-radius:24px; overflow:hidden; background:#1c241a; aspect-ratio:1; } .cam video { width:100%; height:100%; object-fit:cover; display:block; }
-  .tam { position:absolute; inset:16%; border:4px solid #fff; border-radius:24px; opacity:.85; } .giua { text-align:center; margin:12px 0 0; }
+  .cam { position:relative; margin-top:14px; border-radius:24px; overflow:hidden; background:#1c241a; aspect-ratio:6/5; } .cam video { width:100%; height:100%; object-fit:cover; display:block; }
+  .tam { position:absolute; inset:12% 19%; border:4px solid #fff; border-radius:24px; opacity:.85; } .giua { text-align:center; margin:12px 0 0; }
 </style>
 </head>
 <body>
@@ -155,26 +164,34 @@ function manDangNhap(kieu) {
   $('pin').onkeydown = function (e) { if (e.key === 'Enter') tiep(); };
 }
 function manCham(s) {
-  var id = maMoi(), chac = false, loai = s.tiep;
-  var nut = el('button', tenLoai[loai], 'to ' + (loai === 'RA' ? 'RA' : 'chinh'), function () {
-    if (!chac && s.cuoi && s.cuoi.phut < 5) { chac = true; nut.textContent = 'Vừa chấm ' + s.cuoi.phut + ' phút trước. Bấm lần nữa để ' + tenLoai[loai]; nut.style.fontSize = '20px'; return; }
+  var id = maMoi(), vao = s.tiep === 'VAO';
+  function taoNut(loai, chuThich) {
+  var chac = false, nut = el('button', tenLoai[loai], 'to ' + (loai === 'RA' ? 'RA' : 'chinh'), function () {
+    if (!chac && s.cuoi && s.cuoi.phut < (loai === 'RA' ? 60 : 5)) { chac = true; nut.textContent = 'Vừa chấm ' + s.cuoi.phut + ' phút trước. Bấm lần nữa để ' + tenLoai[loai]; nut.style.fontSize = '20px'; return; }
     if (dangGoi) return;
-    var cu = nut.textContent; nut.textContent = 'Đang ghi…'; nut.disabled = true;
+    var cu = tenLoai[loai]; nut.textContent = 'Đang ghi…'; nut.disabled = true;
     layGPS(function (g) {
       nut.disabled = false;
-      var yc = { id: id, ma: phien.ma, pin: phien.pin, diem: CFG.diem, phieu: CFG.phieu, may: mayNay(), loaiMay: loaiMay(), loai: loai, gps: g };
+      var yc = { id: id, ma: phien.ma, pin: phien.pin, diem: CFG.diem, phieu: CFG.phieu, may: mayNay(), loaiMay: loaiMay(), loai: loai, gps: g, quen: s.hoi && loai === 'VAO' ? s.cuoi.luc : '' };
       goi('apiCham', [yc], function (kq) {
         if (kq.canChup) return manChup(kq, yc);
-        if (kq.ok) return manXong(kq);
+        if (kq.ok) return manXong(kq, yc);
         if (kq.hetHan) return manHetHan();
-        if (kq.tiep) { manCham(kq); $('loi').textContent = kq.loi; } else nut.textContent = cu;
+        if (kq.tiep) { manCham(kq); $('loi').textContent = kq.loi; } else ghi(cu);
       });
-      var cho = setInterval(function () { if (!dangGoi) { clearInterval(cho); if (nut.textContent === 'Đang ghi…') nut.textContent = cu; } }, 300);
+      var cho = setInterval(function () { if (!dangGoi) { clearInterval(cho); if (nut.textContent === 'Đang ghi…') ghi(cu); } }, 300);
     });
   });
+  function ghi(chu) { nut.textContent = chu; if (chu === tenLoai[loai] && chuThich) nut.append(el('small', chuThich)); }
+  ghi(tenLoai[loai]); return nut;
+  }
   var canh = null;
   if (s.thieu && s.thieu.length) { canh = el('div', '', 'canh'); canh.append(el('b', 'Bạn đang bị thiếu công:')); s.thieu.forEach(function (t) { canh.append(el('div', t)); }); }
-  ve(el('h2', 'Chào ' + s.ten), el('p', s.cuoi ? 'Lần chấm gần nhất: ' + (s.cuoi.loai === 'VAO' ? 'vào ca ' : 'ra ca ') + s.cuoi.luc : 'Chưa có lần chấm nào gần đây.', 'mo'), oViTri(), nut, canh, el('button', 'Xem công của tôi', '', function () { layCong(0); }),
+  var tt = el('div', '', 'tt ' + (s.hoi ? 'hoi' : vao ? 'ngoai' : 'trong'));
+  tt.append(el('span', s.ten), el('b', s.hoi ? 'CHƯA CHẤM RA' : vao ? 'NGOÀI CA' : 'ĐANG TRONG CA'),
+    el('span', s.hoi ? 'Ca vào lúc ' + s.cuoi.luc + ' chưa chấm ra. Bây giờ bạn đang làm gì?' : s.cuoi ? 'Lần chấm gần nhất: ' + (s.cuoi.loai === 'VAO' ? 'vào ca ' : 'ra ca ') + s.cuoi.luc : 'Chưa có lần chấm nào gần đây.'));
+  ve(tt, oViTri(), el('p', s.hoi ? 'CHƯA XONG! Chọn đúng một nút:' : 'CHƯA XONG! Phải bấm nút này mới được ghi công', 'chua'),
+    s.hoi ? taoNut('VAO', 'Tôi mới tới, bắt đầu ca mới') : taoNut(s.tiep, vao ? 'Bấm khi bắt đầu làm' : 'Bấm khi làm xong, đi về'), s.hoi ? taoNut('RA', 'Tôi vừa làm xong ca đêm qua') : null, canh, el('button', 'Xem công của tôi', '', function () { layCong(0); }),
     el('button', 'Quên chấm? Xin bổ sung', '', manBoSung), el('button', 'Quay lại', '', batDau));
 }
 /** Lượt cần ảnh: máy chủ CHƯA ghi công, chỉ ghi khi gửi kèm ảnh. */
@@ -185,7 +202,7 @@ function manChup(kq, yc) {
   function gui() {
     var coGui = !!yc.anh; tin.textContent = '';
     goi('apiCham', [yc], function (k) {
-      if (k.ok) return manXong(k);
+      if (k.ok) return manXong(k, yc);
       if (k.hetHan) return manHetHan();
       if (k.canChup) { manChup(k, yc); if (coGui) $('loi').textContent = k.loi; return; }
       if (k.tiep) { manCham(k); $('loi').textContent = k.loi; }
@@ -222,13 +239,15 @@ function nenAnh(t, xong) {
   };
   r.readAsDataURL(t);
 }
-function manXong(kq) {
+function manXong(kq, yc) {
   phien = {}; CFG.phieu = '';
   var x = el('div', '', 'xong ' + kq.loai);
-  x.append(el('div', 'ĐÃ ' + tenLoai[kq.loai]), el('strong', kq.gio), el('div', kq.ten), el('div', kq.tenDiem + ' · ' + kq.ngay));
+  x.append(el('div', '✓', 'dau'), el('h1', 'ĐÃ ' + tenLoai[kq.loai]), el('strong', kq.gio), el('div', kq.ten), el('div', kq.tenDiem + ' · ' + kq.ngay),
+    el('div', kq.loai === 'RA' ? 'Bạn đã NGOÀI CA. Về được rồi!' : 'Bạn đang TRONG CA. Lúc về nhớ quét mã để RA CA', 'nhac'));
+  var quen = yc && yc.quen ? el('div', 'Ca vào lúc ' + yc.quen + ' bị thiếu giờ ra nên chưa được tính. Bấm Quên chấm? Xin bổ sung để báo giờ ra.', 'canh') : null;
   var c = kq.loai === 'RA' ? (kq.thang ? bangThang(kq.thang) : el('p', 'Đã ghi giờ ra, nhưng chưa tải được công tháng.', 'mo')) : null;
-  ve(x, kq.coAnh ? el('p', 'Công đã được ghi kèm ảnh của bạn.', 'mo') : kq.gps && kq.gps !== 'Đúng điểm' ? el('div', 'Công đã được ghi. Vị trí chưa xác nhận (' + kq.gps + ') nên quản lý có thể hỏi lại.', 'canh') : null, c,
-    el('button', 'Xong, về màn hình quét', '', function () { manQuet(true); }), el('p', 'Nên chụp màn hình này để đối chiếu khi cần.', 'mo'));
+  ve(x, el('button', 'Xong, về màn hình quét', '', function () { manQuet(true); }), quen, kq.coAnh ? el('p', 'Công đã được ghi kèm ảnh của bạn.', 'mo') : kq.gps && kq.gps !== 'Đúng điểm' ? el('div', 'Công đã được ghi. Vị trí chưa xác nhận (' + kq.gps + ') nên quản lý có thể hỏi lại.', 'canh') : null, c,
+    el('p', 'Nên chụp màn hình này để đối chiếu khi cần.', 'mo'));
 }
 function doiGio(p) { return Math.floor(p / 60) + 'h' + ('0' + p % 60).slice(-2); }
 function bangThang(t, chiXem) {
@@ -341,9 +360,10 @@ function manQuet(vuaXong) {
   function hienTT(kq) {
     tt.textContent = '';
     if (!kq || !kq.nv) { tt.className = 'tt'; tt.append(el('b', kq ? 'Chưa biết bạn là ai' : 'Chưa xem được trạng thái'), el('span', kq ? 'Quét mã rồi đăng nhập một lần, lần sau màn hình này sẽ hiện bạn đang trong hay ngoài ca.' : 'Kiểm tra mạng. Vẫn quét mã được bình thường.')); return; }
-    var n = kq.nv; tt.className = 'tt ' + (n.trongCa ? 'trong' : 'ngoai');
-    tt.append(el('span', n.ten), el('b', n.trongCa ? 'ĐANG TRONG CA' : 'NGOÀI CA'),
-      el('span', n.luc ? (n.trongCa ? 'Vào ca ' : 'Lần chấm gần nhất ') + n.luc + (n.quan ? ' · ' + n.quan : '') : 'Chưa có lần chấm nào'), el('span', n.trongCa ? 'Quét mã để RA CA' : 'Quét mã để VÀO CA', 'viec'));
+    var n = kq.nv; tt.className = 'tt ' + (n.hoi ? 'hoi' : n.trongCa ? 'trong' : 'ngoai');
+    tt.append(el('span', n.ten), el('b', n.hoi ? 'CHƯA CHẤM RA' : n.trongCa ? 'ĐANG TRONG CA' : 'NGOÀI CA'),
+      el('span', n.quenRa ? 'Ca vào lúc ' + n.luc + ' quên chấm ra, nhớ xin bổ sung' : n.luc ? (n.trongCa ? 'Vào ca ' : 'Ra ca ') + n.luc + (n.quan ? ' · ' + n.quan : '') : 'Chưa có lần chấm nào'),
+      el('span', n.hoi ? 'Quét mã, app sẽ hỏi bạn VÀO CA mới hay RA CA cũ' : n.trongCa ? 'Về thì nhớ quét mã để RA CA' : 'Tới làm thì quét mã để VÀO CA', 'viec'));
   }
   function xemTT() { gui('apiTrangThai', [nho('khoa')]).then(function (kq) { if (kq.quan) quan = kq.quan; hienTT(kq.loi ? null : kq); }, function () { hienTT(null); }); }
   tt.append(el('b', 'Đang xem trạng thái…'));
